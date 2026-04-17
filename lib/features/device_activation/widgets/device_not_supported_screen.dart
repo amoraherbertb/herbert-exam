@@ -61,79 +61,99 @@ class DeviceNotSupportedScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          RequirementSection(
-                            title: "Meets hardware requirements",
-                            items: [
-                              /// Not android
-                              if (args.errors.contains(
+                          if (args.errors.contains(
                                 DeviceValidationError.androidOS,
-                              ))
-                                RequirementItem(
-                                  error: DeviceValidationError.androidOS,
-                                ),
-
-                              /// No NFC
-                              if (args.errors.contains(
+                              ) ||
+                              args.errors.contains(
                                 DeviceValidationError.noNFCChip,
-                              ))
-                                RequirementItem(
-                                  error: DeviceValidationError.noNFCChip,
-                                ),
-
-                              /// Rooted / Jailbroken
-                              if (args.errors.contains(
+                              ) ||
+                              args.errors.contains(
                                 DeviceValidationError.unsecure,
-                              ))
-                                RequirementItem(
-                                  error: DeviceValidationError.unsecure,
-                                ),
-                            ],
-                          ),
+                              )) ...[
+                            RequirementSection(
+                              title: "Meets hardware requirements",
+                              items: [
+                                /// Not android
+                                if (args.errors.contains(
+                                  DeviceValidationError.androidOS,
+                                ))
+                                  RequirementItem(
+                                    error: DeviceValidationError.androidOS,
+                                  ),
 
-                          SizedBox(height: 20),
+                                /// No NFC
+                                if (args.errors.contains(
+                                  DeviceValidationError.noNFCChip,
+                                ))
+                                  RequirementItem(
+                                    error: DeviceValidationError.noNFCChip,
+                                  ),
 
-                          RequirementSection(
-                            title: "Meets system requirements",
-                            items: [
-                              /// NFC disabled
-                              if (args.errors.contains(
+                                /// Rooted / Jailbroken
+                                if (args.errors.contains(
+                                  DeviceValidationError.unsecure,
+                                ))
+                                  RequirementItem(
+                                    error: DeviceValidationError.unsecure,
+                                  ),
+                              ],
+                            ),
+
+                            SizedBox(height: 20),
+                          ],
+
+                          if (args.errors.contains(
                                 DeviceValidationError.disabledNFC,
-                              ))
-                                RequirementItem(
-                                  error: DeviceValidationError.disabledNFC,
-                                  action: () {
-                                    ActivationService.openNfcSettings();
-                                  },
-                                ),
-
-                              /// Outdated Version
-                              if (args.errors.contains(
+                              ) ||
+                              args.errors.contains(
                                 DeviceValidationError.outdatedVersion,
-                              ))
-                                RequirementItem(
-                                  error: DeviceValidationError.outdatedVersion,
-                                ),
-
-                              /// Developer Mode
-                              if (args.errors.contains(
+                              ) ||
+                              args.errors.contains(
                                 DeviceValidationError.developerMode,
                               ))
-                                RequirementItem(
-                                  error: DeviceValidationError.developerMode,
-                                  action: () {
-                                    ActivationService.openDeveloperOptions();
-                                  },
-                                ),
+                            RequirementSection(
+                              title: "Meets system requirements",
+                              items: [
+                                /// NFC disabled
+                                if (args.errors.contains(
+                                  DeviceValidationError.disabledNFC,
+                                ))
+                                  RequirementItem(
+                                    error: DeviceValidationError.disabledNFC,
+                                    action: () {
+                                      ActivationService.openNfcSettings();
+                                    },
+                                  ),
 
-                              /// Emulator
-                              if (args.errors.contains(
-                                DeviceValidationError.emulator,
-                              ))
-                                RequirementItem(
-                                  error: DeviceValidationError.emulator,
-                                ),
-                            ],
-                          ),
+                                /// Outdated Version
+                                if (args.errors.contains(
+                                  DeviceValidationError.outdatedVersion,
+                                ))
+                                  RequirementItem(
+                                    error:
+                                        DeviceValidationError.outdatedVersion,
+                                  ),
+
+                                /// Developer Mode
+                                if (args.errors.contains(
+                                  DeviceValidationError.developerMode,
+                                ))
+                                  RequirementItem(
+                                    error: DeviceValidationError.developerMode,
+                                    action: () {
+                                      ActivationService.openDeveloperOptions();
+                                    },
+                                  ),
+
+                                /// Emulator
+                                if (args.errors.contains(
+                                  DeviceValidationError.emulator,
+                                ))
+                                  RequirementItem(
+                                    error: DeviceValidationError.emulator,
+                                  ),
+                              ],
+                            ),
                         ],
                       ),
                     ),
@@ -197,7 +217,7 @@ class RequirementSection extends StatelessWidget {
             Text(
               title,
               style: GoogleFonts.poppins(
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
             ),
